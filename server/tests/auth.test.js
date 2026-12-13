@@ -42,6 +42,8 @@ describe('two-factor enrolment', () => {
     const reg = await agent.post('/api/auth/register').send({ name: 'Lena Park', email: 'lena@example.com', password: PASSWORD, confirmPassword: PASSWORD });
     const setup = await agent.post('/api/auth/2fa/setup').send({ stepToken: reg.body.stepToken });
     expect(setup.status).toBe(200);
+    const again = await agent.post('/api/auth/2fa/setup').send({ stepToken: reg.body.stepToken });
+    expect(again.body.manualKey).toBe(setup.body.manualKey); // idempotent until activated
     expect(setup.body.qrCode).toMatch(/^data:image\/png;base64,/);
     expect(setup.body.otpauthUrl).toMatch(/^otpauth:\/\/totp\/Scene1Take:lena%40example\.com\?/);
 
@@ -63,6 +65,17 @@ describe('two-factor enrolment', () => {
     expect(me.status).toBe(200);
     expect(me.body.user.email).toBe('lena@example.com');
     expect(me.body.user).not.toHaveProperty('passwordHash');
+  });
+});
+
+describe('two-factor enrolment concurrency', () => {
+  it('concurrent setup calls return the same secret', async () => {
+    const reg = await request(app).post('/api/auth/register').send({ name: 'Race Case', email: 'race@example.com', password: PASSWORD, confirmPassword: PASSWORD });
+    const [a, b] = await Promise.all([
+      request(app).post('/api/auth/2fa/setup').send({ stepToken: reg.body.stepToken }),
+      request(app).post('/api/auth/2fa/setup').send({ stepToken: reg.body.stepToken }),
+    ]);
+    expect(a.body.manualKey).toBe(b.body.manualKey);
   });
 });
 

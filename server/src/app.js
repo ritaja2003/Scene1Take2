@@ -21,7 +21,21 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+      // Only matters when this server also serves the built client (production single-container mode).
+      contentSecurityPolicy: {
+        directives: {
+          'img-src': ["'self'", 'data:', 'blob:', 'https://res.cloudinary.com', 'https://i.ytimg.com'],
+          'media-src': ["'self'", 'blob:', 'https://res.cloudinary.com'],
+          'frame-src': ['https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
+          'connect-src': ["'self'"],
+          'upgrade-insecure-requests': env.isProd && env.clientUrl.startsWith('https') ? [] : null,
+        },
+      },
+    }),
+  );
   app.use(cors({ origin: env.clientUrl.split(',').map((s) => s.trim()), credentials: true }));
   app.use(express.json({ limit: '200kb' }));
   app.use(cookieParser());

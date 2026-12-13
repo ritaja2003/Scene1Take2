@@ -86,8 +86,8 @@ export function TwoFactorSetup({ stepToken, onComplete, onExpired }: Props) {
           )}
         </div>
         <ol className="space-y-3 text-sm text-bone-300">
-          <li className="flex gap-3"><Smartphone className="mt-0.5 size-4 shrink-0 text-gold-400" /> Open your authenticator app and tap <span className="text-bone-100">+</span>.</li>
-          <li className="flex gap-3"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-gold-400" /> Choose <span className="text-bone-100">Scan a QR code</span> and point it at the code.</li>
+          <li className="flex gap-3"><Smartphone className="mt-0.5 size-4 shrink-0 text-gold-400" /><span>Open your authenticator app and tap <span className="text-bone-100">+</span>.</span></li>
+          <li className="flex gap-3"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-gold-400" /><span>Choose <span className="text-bone-100">Scan a QR code</span> and point it at the code.</span></li>
           {enrolment && (
             <li className="pt-1">
               <p className="text-xs text-bone-500">Can’t scan? Enter this setup key:</p>

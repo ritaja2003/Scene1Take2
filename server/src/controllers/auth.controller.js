@@ -10,7 +10,7 @@ import {
   hashRecoveryCode,
   verifyTotp,
 } from '../services/totp.service.js';
-import { timingSafeEqualHex } from '../services/crypto.service.js';
+import { decrypt, timingSafeEqualHex } from '../services/crypto.service.js';
 
 const DUMMY_HASH = bcrypt.hashSync('scene1take-timing-equaliser', 12);
 const TWO_FACTOR_FIELDS = '+twoFactor.secret +twoFactor.pendingSecret +twoFactor.lastUsedStep +twoFactor.recoveryCodes';
@@ -65,9 +65,24 @@ export async function register(req, res) {
 export async function beginTwoFactorSetup(req, res) {
   const user = await User.findById(req.user.id).select(TWO_FACTOR_FIELDS);
   if (user.twoFactor.enabled) throw ApiError.conflict('Two-factor authentication is already enabled.');
-  const secret = createTotpSecret();
-  user.twoFactor.pendingSecret = encryptSecret(secret);
-  await user.save();
+  // Reuse a pending secret so repeated/concurrent calls (refresh, double-mount) show the same QR.
+  // The conditional update makes concurrent first calls converge on a single stored secret.
+  const readPending = async () => {
+    const fresh = await User.findById(user.id).select('+twoFactor.pendingSecret');
+    try {
+      return fresh.twoFactor.pendingSecret ? decrypt(fresh.twoFactor.pendingSecret) : null;
+    } catch {
+      return null; // encryption key rotated — treat as missing
+    }
+  };
+  let secret = await readPending();
+  if (!secret) {
+    await User.updateOne(
+      { _id: user.id, $or: [{ 'twoFactor.pendingSecret': { $exists: false } }, { 'twoFactor.pendingSecret': user.twoFactor.pendingSecret ?? null }] },
+      { $set: { 'twoFactor.pendingSecret': encryptSecret(createTotpSecret()) } },
+    );
+    secret = await readPending();
+  }
   const { qrCode, otpauthUrl } = await buildEnrollment(secret, user.email);
   // The secret is shown exactly once, during enrolment, so users who can't scan can type it.
   res.json({ qrCode, otpauthUrl, manualKey: secret.match(/.{1,4}/g).join(' ') });

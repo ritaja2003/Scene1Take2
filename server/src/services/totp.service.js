@@ -27,7 +27,14 @@ export async function buildEnrollment(secret, accountLabel) {
  */
 export async function verifyTotp(encryptedSecret, token, lastUsedStep = -1) {
   if (!/^\d{6}$/.test(token)) return null;
-  const secret = decrypt(encryptedSecret);
+  let secret;
+  try {
+    secret = decrypt(encryptedSecret);
+  } catch {
+    // Wrong TOTP_ENCRYPTION_KEY or corrupted data — never crash, just reject.
+    console.error('[totp] could not decrypt a stored secret — has TOTP_ENCRYPTION_KEY changed?');
+    return null;
+  }
   const result = await verify({ secret, token, epochTolerance: 30 });
   if (!result.valid) return null;
   if (typeof result.timeStep === 'number' && result.timeStep <= lastUsedStep) return null;

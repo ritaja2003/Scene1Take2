@@ -20,7 +20,7 @@ export function OtpInput({ value, onChange, onComplete, error, disabled, autoFoc
     next[index] = digit;
     const joined = next.join('').slice(0, 6);
     onChange(joined);
-    if (joined.length === 6 && !joined.includes('') && /^\d{6}$/.test(joined)) onComplete?.(joined);
+    if (/^\d{6}$/.test(joined)) onComplete?.(joined);
   };
 
   const handleChange = (index: number, raw: string) => {
