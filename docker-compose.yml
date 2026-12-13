@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: scene1take-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - scene1take-mongo:/data/db
+
+volumes:
+  scene1take-mongo:

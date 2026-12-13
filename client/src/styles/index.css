@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+
+/* ─────────────────────────────────────────────
+   Scene1Take design tokens
+   ink   → backgrounds (black / charcoal / graphite)
+   bone  → warm white typography
+   gold  → primary accent (key light)
+   ember → secondary accent (muted red, used sparingly)
+   ───────────────────────────────────────────── */
+@theme {
+  --color-ink-950: #060607;
+  --color-ink-900: #0b0b0d;
+  --color-ink-850: #101013;
+  --color-ink-800: #151519;
+  --color-ink-750: #1a1a1f;
+  --color-ink-700: #212127;
+  --color-ink-600: #2c2c34;
+  --color-ink-500: #3d3d46;
+
+  --color-bone-50: #fbf8f2;
+  --color-bone-100: #f4eee3;
+  --color-bone-200: #e7ddcc;
+  --color-bone-300: #cbc1b0;
+  --color-bone-400: #a1988a;
+  --color-bone-500: #7a7266;
+  --color-bone-600: #5a544b;
+
+  --color-gold-200: #f1dfb6;
+  --color-gold-300: #e5c88d;
+  --color-gold-400: #d6ad65;
+  --color-gold-500: #c19549;
+  --color-gold-600: #9c7633;
+
+  --color-ember-300: #d9827a;
+  --color-ember-400: #c4584f;
+  --color-ember-500: #a5403a;
+  --color-ember-600: #80302c;
+
+  --color-sage-400: #8fb39a;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-glow: 0 0 0 1px rgb(214 173 101 / 0.25), 0 10px 40px -10px rgb(214 173 101 / 0.35);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -20px rgb(0 0 0 / 0.8);
+
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-slow-zoom: slow-zoom 24s ease-out both;
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes slow-zoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink-900 text-bone-100 font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-bone-50;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-bone-100);
+    -webkit-box-shadow: 0 0 0 1000px var(--color-ink-800) inset;
+    caret-color: var(--color-bone-100);
+  }
+  /* Scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: var(--color-ink-600) transparent; }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[0.68rem] font-medium uppercase tracking-[0.32em] text-gold-400;
+  }
+  .container-cinema {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .surface {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-850/80 shadow-[var(--shadow-card)];
+  }
+  .surface-glass {
+    @apply rounded-2xl border border-white/[0.08] bg-ink-900/55 backdrop-blur-xl;
+  }
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+  }
+  .gold-text {
+    @apply bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+  .skeleton {
+    @apply rounded-md bg-[linear-gradient(90deg,var(--color-ink-750)_0%,var(--color-ink-700)_50%,var(--color-ink-750)_100%)] bg-[length:200%_100%] animate-shimmer;
+  }
+}
+
+/* Film grain overlay — animated SVG turbulence, very subtle */
+.film-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+  mix-blend-mode: overlay;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
