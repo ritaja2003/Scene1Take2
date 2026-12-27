@@ -168,7 +168,7 @@ All configuration lives in a single **repository-root `.env`** (read by both the
 | `MONGODB_URI` | ✅ | MongoDB connection string |
 | `JWT_SECRET` | ✅ | Long random string for signing JWTs |
 | `JWT_EXPIRES_IN` | | Default session lifetime (`7d`) |
-| `TOTP_ENCRYPTION_KEY` | ✅ | 64 hex chars (32 bytes) — encrypts TOTP secrets at rest. **Changing it invalidates every enrolment.** |
+| `TOTP_ENCRYPTION_KEY` | ✅ | 64 hex chars (32 bytes), or any random secret of 32+ characters — encrypts TOTP secrets at rest. **Changing it invalidates every enrolment.** |
 | `TOTP_ISSUER` | | Name shown in the authenticator app (`Scene1Take2`) |
 | `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` | prod | Cloudinary credentials; if empty, uploads go to `server/uploads` (dev only) |
 | `CLOUDINARY_FOLDER` | | Folder prefix in Cloudinary (`scene1take2`) |
@@ -337,15 +337,37 @@ npm test              # server + client
 
 ## Deployment
 
-**Single service (simplest):** build the client, then run the API in production mode. It serves `client/dist` and the API from one origin:
+### One-click deploy to Render (free)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ritaja2003/Scene1Take2)
+
+The repository includes a [`render.yaml`](render.yaml) blueprint: one free web service builds the React app and serves it
+together with the API from a single `https://<name>.onrender.com` URL. `JWT_SECRET` and `TOTP_ENCRYPTION_KEY` are generated
+by Render automatically.
+
+1. **Create the database (MongoDB Atlas, free):** at [mongodb.com/atlas](https://www.mongodb.com/atlas) create a free **M0** cluster,
+   then a database user (*Database Access*). Under *Network Access* add **`0.0.0.0/0`** (Render's free plan has no fixed IP).
+   Click **Connect → Drivers** and copy the connection string, replace `<password>`, and add the database name before `?`:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/scene1take2?retryWrites=true&w=majority`
+2. **Get Cloudinary keys (free, recommended):** from the [Cloudinary console](https://console.cloudinary.com) copy *Cloud name*,
+   *API Key* and *API Secret*. Without them, uploaded photos are lost whenever the free server restarts.
+3. **Deploy:** click the button above, sign in to Render with GitHub, and paste `MONGODB_URI` and the three `CLOUDINARY_*` values when asked.
+   Click **Apply**. The first build takes a few minutes; your live link is shown at the top of the service page.
+
+Notes: the free plan sleeps after 15 minutes without visits, so the first visit afterwards takes about a minute to wake up.
+To load the demo profiles into the live database, run `MONGODB_URI="<your Atlas URI>" npm run seed` from your computer.
+
+### Other hosts
+
+**Single service:** build the client, then run the API in production mode. It serves `client/dist` and the API from one origin:
 
 ```bash
-npm ci && npm run build
+npm ci --include=dev && npm run build
 NODE_ENV=production npm start
 ```
 
-Set `MONGODB_URI`, `JWT_SECRET`, `TOTP_ENCRYPTION_KEY`, `CLIENT_URL` (your public URL) and the `CLOUDINARY_*` variables on the host (Render, Railway, Fly.io…).
-Serve over **HTTPS** (secure cookies are enabled in production).
+Set `MONGODB_URI`, `JWT_SECRET`, `TOTP_ENCRYPTION_KEY`, `CLIENT_URL` (your public URL) and the `CLOUDINARY_*` variables on the host
+(Railway, Fly.io…). Serve over **HTTPS** (secure cookies are enabled in production).
 
 **Split hosting:** deploy `client/dist` to a static host (Vercel, Netlify) with `VITE_API_URL` pointing to the API, and set
 `CLIENT_URL` on the API to the static site's origin. Because the session cookie is `SameSite=Lax`, the API and the web app

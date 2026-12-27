@@ -1,0 +1,31 @@
+# Render Blueprint: one web service serves both the API and the built React app.
+# Deploy: https://render.com/deploy?repo=https://github.com/ritaja2003/Scene1Take2
+services:
+  - type: web
+    name: scene1take2
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TOTP_ENCRYPTION_KEY
+        generateValue: true
+      - key: TOTP_ISSUER
+        value: Scene1Take2
+      # MongoDB Atlas connection string (required)
+      - key: MONGODB_URI
+        sync: false
+      # Cloudinary (strongly recommended: without it uploads are lost when the free server restarts)
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
