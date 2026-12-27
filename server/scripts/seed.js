@@ -16,8 +16,8 @@ if (env.isProd) {
   process.exit(1);
 }
 
-const PASSWORD = process.env.SEED_PASSWORD || 'Scene1Take!2026';
-const DEMO_DOMAIN = 'demo.scene1take.dev';
+const PASSWORD = process.env.SEED_PASSWORD || 'Scene1Take2!2026';
+const DEMO_DOMAIN = 'demo.scene1take2.dev';
 
 const PEOPLE = [
   {

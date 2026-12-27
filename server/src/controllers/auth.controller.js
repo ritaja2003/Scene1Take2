@@ -12,7 +12,7 @@ import {
 } from '../services/totp.service.js';
 import { decrypt, timingSafeEqualHex } from '../services/crypto.service.js';
 
-const DUMMY_HASH = bcrypt.hashSync('scene1take-timing-equaliser', 12);
+const DUMMY_HASH = bcrypt.hashSync('scene1take2-timing-equaliser', 12);
 const TWO_FACTOR_FIELDS = '+twoFactor.secret +twoFactor.pendingSecret +twoFactor.lastUsedStep +twoFactor.recoveryCodes';
 
 function startSession(res, user, remember) {

@@ -62,13 +62,13 @@ export default function Signup() {
   };
 
   return (
-    <AuthLayout quote={{ text: 'The first take is where every great story begins.', by: 'Scene1Take' }}>
+    <AuthLayout quote={{ text: 'The first take is where every great story begins.', by: 'Scene1Take2' }}>
       <StepIndicator steps={['Account', 'Authenticator', 'Recovery']} current={STEPS.indexOf(step)} />
       <AnimatePresence mode="wait">
         <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
           {step === 'details' && (
             <>
-              <p className="eyebrow">Join Scene1Take</p>
+              <p className="eyebrow">Join Scene1Take2</p>
               <h1 className="mt-3 text-4xl text-bone-50 sm:text-5xl">Create your account</h1>
               <p className="mt-3 text-sm text-bone-400">
                 Already have one?{' '}

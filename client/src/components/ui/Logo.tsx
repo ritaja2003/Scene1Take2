@@ -21,10 +21,10 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className, to = '/' }: { className?: string; to?: string }) {
   return (
-    <Link to={to} className={clsx('group inline-flex items-center gap-2.5', className)} aria-label="Scene1Take home">
+    <Link to={to} className={clsx('group inline-flex items-center gap-2.5', className)} aria-label="Scene1Take2 home">
       <LogoMark className="size-8 transition-transform duration-500 group-hover:-rotate-6" />
       <span className="font-display text-[1.6rem] leading-none tracking-tight text-bone-50">
-        Scene<span className="gold-text font-semibold italic">1</span>Take
+        Scene<span className="gold-text font-semibold italic">1</span>Take<span className="gold-text font-semibold italic">2</span>
       </span>
     </Link>
   );

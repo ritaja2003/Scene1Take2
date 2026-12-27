@@ -21,7 +21,7 @@ export const env = {
   isProd,
   isTest,
   port: Number(process.env.PORT) || 5000,
-  mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/scene1take'),
+  mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/scene1take2'),
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   jwtSecret: required('JWT_SECRET', 'dev-only-jwt-secret-change-me-please-0123456789'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
@@ -30,12 +30,12 @@ export const env = {
     'TOTP_ENCRYPTION_KEY',
     '0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
   ),
-  totpIssuer: process.env.TOTP_ISSUER || 'Scene1Take',
+  totpIssuer: process.env.TOTP_ISSUER || 'Scene1Take2',
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
     apiKey: process.env.CLOUDINARY_API_KEY || '',
     apiSecret: process.env.CLOUDINARY_API_SECRET || '',
-    folder: process.env.CLOUDINARY_FOLDER || 'scene1take',
+    folder: process.env.CLOUDINARY_FOLDER || 'scene1take2',
   },
   // Public base URL of this API, used to build absolute URLs for locally stored uploads.
   publicApiUrl: process.env.PUBLIC_API_URL || '',

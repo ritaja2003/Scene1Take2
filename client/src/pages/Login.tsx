@@ -88,7 +88,7 @@ export default function Login() {
   }, [form]);
 
   return (
-    <AuthLayout quote={{ text: 'Welcome back. The light is still on.', by: 'Scene1Take' }}>
+    <AuthLayout quote={{ text: 'Welcome back. The light is still on.', by: 'Scene1Take2' }}>
       <AnimatePresence mode="wait">
         <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.4 }}>
           {step === 'credentials' && (
@@ -96,7 +96,7 @@ export default function Login() {
               <p className="eyebrow">Welcome back</p>
               <h1 className="mt-3 text-4xl text-bone-50 sm:text-5xl">Sign in</h1>
               <p className="mt-3 text-sm text-bone-400">
-                New to Scene1Take?{' '}
+                New to Scene1Take2?{' '}
                 <Link to="/signup" className="text-gold-300 hover:text-gold-200">
                   Create an account
                 </Link>
@@ -129,7 +129,7 @@ export default function Login() {
               <p className="eyebrow">Two-factor authentication</p>
               <h1 className="mt-3 text-4xl text-bone-50 sm:text-5xl">{mode === 'code' ? 'Enter your code' : 'Use a recovery code'}</h1>
               <p className="mt-3 text-sm leading-relaxed text-bone-400">
-                {mode === 'code' ? 'Open Google Authenticator and enter the 6-digit code for Scene1Take.' : 'Enter one of the one-time recovery codes you saved when you set up two-factor authentication.'}
+                {mode === 'code' ? 'Open Google Authenticator and enter the 6-digit code for Scene1Take2.' : 'Enter one of the one-time recovery codes you saved when you set up two-factor authentication.'}
               </p>
               <form
                 onSubmit={(e) => {

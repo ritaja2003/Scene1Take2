@@ -1,10 +1,10 @@
 import { Mail, ShieldAlert, Handshake } from 'lucide-react';
 import { LegalPage } from './LegalPage';
 
-const CONTACT_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'hello@scene1take.com';
+const CONTACT_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'hello@scene1take2.com';
 
 const channels = [
-  { icon: Mail, title: 'General enquiries', text: 'Questions, feedback or help with your account.', subject: 'Hello Scene1Take' },
+  { icon: Mail, title: 'General enquiries', text: 'Questions, feedback or help with your account.', subject: 'Hello Scene1Take2' },
   { icon: Handshake, title: 'Partnerships', text: 'Festivals, schools, studios and production companies.', subject: 'Partnership enquiry' },
   { icon: ShieldAlert, title: 'Trust & safety', text: 'Report a profile, content or a security concern.', subject: 'Trust & safety report' },
 ];

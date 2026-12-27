@@ -10,7 +10,7 @@ export function FeaturedTalent() {
     <section className="relative py-28 sm:py-36" aria-labelledby="featured-heading">
       <div className="container-cinema">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Featured talent" title={<>Now showing.</>} subtitle="A glimpse of the kind of profiles you'll find on Scene1Take." />
+          <SectionHeading eyebrow="Featured talent" title={<>Now showing.</>} subtitle="A glimpse of the kind of profiles you'll find on Scene1Take2." />
           <Reveal>
             <Button to="/explore" variant="secondary">
               Explore all talent

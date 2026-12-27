@@ -6,7 +6,7 @@ async function main() {
   await connectDB();
   const app = createApp();
   const server = app.listen(env.port, () => {
-    console.log(`[api] Scene1Take API listening on http://localhost:${env.port}`);
+    console.log(`[api] Scene1Take2 API listening on http://localhost:${env.port}`);
     console.log(`[api] media storage: ${cloudinaryEnabled ? 'Cloudinary' : 'local disk (set CLOUDINARY_* to enable Cloudinary)'}`);
   });
   const shutdown = (signal) => {

@@ -23,7 +23,7 @@ export function Hero() {
         </motion.div>
 
         <motion.p initial={{ opacity: 0, letterSpacing: '0.6em' }} animate={{ opacity: 1, letterSpacing: '0.38em' }} transition={{ duration: 1.8, delay: 0.2, ease }} className="eyebrow mb-6 text-gold-300">
-          Scene1Take · Film · Television · Theatre
+          Scene1Take2 · Film · Television · Theatre
         </motion.p>
 
         <h1 className="max-w-5xl text-[clamp(2.9rem,8.5vw,7.5rem)] font-medium leading-[0.95] text-bone-50 [text-shadow:0_4px_40px_rgb(0_0_0/0.65)]">
@@ -64,7 +64,7 @@ export function Hero() {
           className="mt-11 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row"
         >
           <Button to={user ? homeFor(user) : '/signup'} size="lg" icon={<ArrowRight className="size-4" />} className="w-full flex-row-reverse sm:w-auto">
-            {user ? 'Go to my profile' : 'Join Scene1Take'}
+            {user ? 'Go to my profile' : 'Join Scene1Take2'}
           </Button>
           <Button to="/explore" size="lg" variant="glass" className="w-full sm:w-auto">
             Explore Talent

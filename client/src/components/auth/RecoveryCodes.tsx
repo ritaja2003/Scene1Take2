@@ -6,7 +6,7 @@ import { Button } from '../ui/Button';
 export function RecoveryCodes({ codes, onContinue, continueLabel = 'Continue' }: { codes: string[]; onContinue?: () => void; continueLabel?: string }) {
   const [copied, setCopied] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const text = `Scene1Take recovery codes\nGenerated ${new Date().toLocaleString()}\nEach code can be used once.\n\n${codes.join('\n')}\n`;
+  const text = `Scene1Take2 recovery codes\nGenerated ${new Date().toLocaleString()}\nEach code can be used once.\n\n${codes.join('\n')}\n`;
 
   const copy = async () => {
     await navigator.clipboard.writeText(codes.join('\n'));
@@ -18,7 +18,7 @@ export function RecoveryCodes({ codes, onContinue, continueLabel = 'Continue' }:
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'scene1take-recovery-codes.txt';
+    a.download = 'scene1take2-recovery-codes.txt';
     a.click();
     URL.revokeObjectURL(url);
   };

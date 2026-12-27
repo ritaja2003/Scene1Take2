@@ -13,13 +13,13 @@ const LIFETIMES = { mfa: '5m', '2fa-setup': '15m' };
 export function signToken(userId, purpose = 'access', { tokenVersion = 0, expiresIn } = {}) {
   return jwt.sign({ sub: String(userId), purpose, tv: tokenVersion }, env.jwtSecret, {
     expiresIn: expiresIn || LIFETIMES[purpose] || env.jwtExpiresIn,
-    issuer: 'scene1take',
+    issuer: 'scene1take2',
   });
 }
 
 export function verifyToken(token, expectedPurpose) {
   try {
-    const payload = jwt.verify(token, env.jwtSecret, { issuer: 'scene1take' });
+    const payload = jwt.verify(token, env.jwtSecret, { issuer: 'scene1take2' });
     if (payload.purpose !== expectedPurpose) throw new Error('wrong purpose');
     return payload;
   } catch {

@@ -45,7 +45,7 @@ describe('two-factor enrolment', () => {
     const again = await agent.post('/api/auth/2fa/setup').send({ stepToken: reg.body.stepToken });
     expect(again.body.manualKey).toBe(setup.body.manualKey); // idempotent until activated
     expect(setup.body.qrCode).toMatch(/^data:image\/png;base64,/);
-    expect(setup.body.otpauthUrl).toMatch(/^otpauth:\/\/totp\/Scene1Take:lena%40example\.com\?/);
+    expect(setup.body.otpauthUrl).toMatch(/^otpauth:\/\/totp\/Scene1Take2:lena%40example\.com\?/);
 
     // Secret is encrypted at rest, never stored in plain text.
     const raw = await User.findOne({ email: 'lena@example.com' }).select('+twoFactor.pendingSecret').lean();

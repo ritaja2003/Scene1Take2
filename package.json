@@ -1,8 +1,8 @@
 {
-  "name": "scene1take",
+  "name": "scene1take2",
   "version": "1.0.0",
   "private": true,
-  "description": "Scene1Take — the professional networking & portfolio platform for film, television and theatre.",
+  "description": "Scene1Take2 — the professional networking & portfolio platform for film, television and theatre.",
   "workspaces": [
     "client",
     "server"

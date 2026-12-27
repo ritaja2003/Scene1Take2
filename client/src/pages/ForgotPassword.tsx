@@ -39,7 +39,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <AuthLayout quote={{ text: 'Every great performance has a second take.', by: 'Scene1Take' }}>
+    <AuthLayout quote={{ text: 'Every great performance has a second take.', by: 'Scene1Take2' }}>
       {done ? (
         <div className="text-center">
           <CheckCircle2 className="mx-auto size-14 text-gold-300" strokeWidth={1.3} />

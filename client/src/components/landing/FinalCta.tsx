@@ -17,7 +17,7 @@ export function FinalCta() {
           </h2>
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button to={user ? homeFor(user) : '/signup'} size="lg" icon={<ArrowRight className="size-4" />} className="flex-row-reverse">
-              {user ? 'Open my profile' : 'Join Scene1Take — it’s free'}
+              {user ? 'Open my profile' : 'Join Scene1Take2 — it’s free'}
             </Button>
             <Button to="/explore" size="lg" variant="secondary">
               Explore Talent

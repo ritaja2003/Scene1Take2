@@ -48,7 +48,7 @@ export default function ProfessionSetup() {
       await api.patch('/me/profile', professionalPayload(profession, details));
       await api.put('/me/seeking', seeking);
       if (config.showreel && reel.url) await api.post('/me/showreels', reel);
-      toast('Your profile is live. Welcome to Scene1Take!');
+      toast('Your profile is live. Welcome to Scene1Take2!');
       navigate(`/p/${user.username}`, { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {

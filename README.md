@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎬 Scene1Take
+# 🎬 Scene1Take2
 
 ### *Every Story Deserves Its Spotlight.*
 
 **The professional networking & portfolio platform for film, television and theatre.**
 LinkedIn, rebuilt for the people in front of and behind the camera.
 
-![Scene1Take landing page](docs/screenshots/landing-hero.jpg)
+![Scene1Take2 landing page](docs/screenshots/landing-hero.jpg)
 
 </div>
 
@@ -38,7 +38,7 @@ LinkedIn, rebuilt for the people in front of and behind the camera.
 ## Product vision
 
 Talent in the entertainment industry is still discovered through scattered links, PDFs and word of mouth.
-Scene1Take is one centralised ecosystem where **actors, directors, producers and writers** present their work the way the
+Scene1Take2 is one centralised ecosystem where **actors, directors, producers and writers** present their work the way the
 industry actually evaluates it — reels first, credits clear, availability honest — and where they can discover each other.
 
 Version 1 focuses on the foundation: **secure accounts, onboarding, profession-specific professional profiles, portfolios,
@@ -104,7 +104,7 @@ Owners get **Edit Profile · Upload Work · Add Experience · Update Availabilit
 ## Project structure
 
 ```
-Scene1Take/
+Scene1Take2/
 ├── client/                      # React + Vite + TS frontend
 │   ├── src/
 │   │   ├── components/
@@ -144,8 +144,8 @@ Scene1Take/
 **Prerequisites:** Node.js ≥ 20, npm ≥ 10, and MongoDB (Docker, a local install, or MongoDB Atlas).
 
 ```bash
-git clone https://github.com/<your-account>/Scene1Take.git
-cd Scene1Take
+git clone https://github.com/<your-account>/Scene1Take2.git
+cd Scene1Take2
 npm install                 # installs client + server (npm workspaces)
 cp .env.example .env        # then fill in the secrets (see below)
 npm run db:up               # optional: starts MongoDB 7 in Docker on :27017
@@ -169,9 +169,9 @@ All configuration lives in a single **repository-root `.env`** (read by both the
 | `JWT_SECRET` | ✅ | Long random string for signing JWTs |
 | `JWT_EXPIRES_IN` | | Default session lifetime (`7d`) |
 | `TOTP_ENCRYPTION_KEY` | ✅ | 64 hex chars (32 bytes) — encrypts TOTP secrets at rest. **Changing it invalidates every enrolment.** |
-| `TOTP_ISSUER` | | Name shown in the authenticator app (`Scene1Take`) |
+| `TOTP_ISSUER` | | Name shown in the authenticator app (`Scene1Take2`) |
 | `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` | prod | Cloudinary credentials; if empty, uploads go to `server/uploads` (dev only) |
-| `CLOUDINARY_FOLDER` | | Folder prefix in Cloudinary (`scene1take`) |
+| `CLOUDINARY_FOLDER` | | Folder prefix in Cloudinary (`scene1take2`) |
 | `VITE_API_URL` | | API base URL for the browser when hosted separately (empty in dev — Vite proxies `/api`) |
 | `VITE_HERO_VIDEOS` | | Optional comma-separated URLs of **licensed** MP4 clips to use instead of the procedural hero scenes |
 | `VITE_CONTACT_EMAIL` | | Address used on the Contact page |
@@ -189,7 +189,7 @@ In development the API falls back to built-in dev secrets if these are missing; 
 
 - **Docker (recommended locally):** `npm run db:up` (uses `docker-compose.yml`, data persisted in a named volume). Stop with `npm run db:down`.
 - **MongoDB Atlas:** create a free cluster, add a database user, allow your IP, and set
-  `MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/scene1take?retryWrites=true&w=majority`.
+  `MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/scene1take2?retryWrites=true&w=majority`.
 - Indexes are created automatically by Mongoose on startup.
 
 **Collections**
@@ -204,7 +204,7 @@ In development the API falls back to built-in dev secrets if these are missing; 
 
 🔒 = never selected by default and never serialised to clients.
 
-**Demo data:** `npm run seed` creates one demo profile per profession (`amara@`, `julian@`, `priya@`, `elias@demo.scene1take.dev`). The
+**Demo data:** `npm run seed` creates one demo profile per profession (`amara@`, `julian@`, `priya@`, `elias@demo.scene1take2.dev`). The
 script prints the shared password and the TOTP secret to add to your authenticator. `npm run seed -- --reset` recreates them.
 The seed refuses to run in production.
 
@@ -349,7 +349,7 @@ Serve over **HTTPS** (secure cookies are enabled in production).
 
 **Split hosting:** deploy `client/dist` to a static host (Vercel, Netlify) with `VITE_API_URL` pointing to the API, and set
 `CLIENT_URL` on the API to the static site's origin. Because the session cookie is `SameSite=Lax`, the API and the web app
-should share a registrable domain (e.g. `app.scene1take.com` and `api.scene1take.com`).
+should share a registrable domain (e.g. `app.scene1take2.com` and `api.scene1take2.com`).
 
 ## Screenshots
 

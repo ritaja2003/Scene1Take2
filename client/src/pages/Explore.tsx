@@ -90,7 +90,7 @@ export default function Explore() {
             {Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton aspect-[4/5] rounded-2xl!" />)}
           </div>
         ) : data.items.length === 0 ? (
-          <EmptyState icon={<Users className="size-6" />} title={q || profession ? 'No matches yet' : 'The stage is waiting'} message={q || profession ? 'Try a different search or profession.' : 'Be among the first professionals on Scene1Take.'} action={user ? undefined : <Button to="/signup">Create your profile</Button>} />
+          <EmptyState icon={<Users className="size-6" />} title={q || profession ? 'No matches yet' : 'The stage is waiting'} message={q || profession ? 'Try a different search or profession.' : 'Be among the first professionals on Scene1Take2.'} action={user ? undefined : <Button to="/signup">Create your profile</Button>} />
         ) : (
           <>
             <p className="mb-6 text-sm text-bone-500">{data.total} professional{data.total === 1 ? '' : 's'}</p>

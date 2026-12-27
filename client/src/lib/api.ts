@@ -24,7 +24,7 @@ async function request<T>(method: Method, path: string, body?: unknown, init: Re
       ...init,
     });
   } catch {
-    throw new ApiError(0, "We couldn't reach Scene1Take. Check your connection and try again.");
+    throw new ApiError(0, "We couldn't reach Scene1Take2. Check your connection and try again.");
   }
   const data = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
   if (!res.ok) {

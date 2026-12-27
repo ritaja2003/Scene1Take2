@@ -115,7 +115,7 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
                 Sign in
               </Button>
               <Button to="/signup" size="sm">
-                Join Scene1Take
+                Join Scene1Take2
               </Button>
             </>
           )}

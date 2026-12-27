@@ -32,7 +32,7 @@ const columns = [
   },
 ];
 
-// Replace with Scene1Take's official handles once the accounts exist.
+// Replace with Scene1Take2's official handles once the accounts exist.
 const socials = [
   { href: 'https://www.instagram.com/', label: 'Instagram', icon: InstagramIcon },
   { href: 'https://www.youtube.com/', label: 'YouTube', icon: YoutubeIcon },
@@ -82,7 +82,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/[0.04]">
         <div className="container-cinema flex flex-col items-center justify-between gap-3 py-6 text-xs text-bone-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Scene1Take. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Scene1Take2. All rights reserved.</p>
           <p className="font-display text-sm italic text-bone-400">Lights. Camera. Connect.</p>
         </div>
       </div>

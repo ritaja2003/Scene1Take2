@@ -8,7 +8,7 @@ import { FinalCta } from '../components/landing/FinalCta';
 
 export default function Landing() {
   useEffect(() => {
-    document.title = 'Scene1Take — Every Story Deserves Its Spotlight';
+    document.title = 'Scene1Take2 — Every Story Deserves Its Spotlight';
   }, []);
   return (
     <>

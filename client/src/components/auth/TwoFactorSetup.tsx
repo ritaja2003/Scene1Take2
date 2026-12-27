@@ -72,7 +72,7 @@ export function TwoFactorSetup({ stepToken, onComplete, onExpired }: Props) {
       <p className="eyebrow">Secure your account</p>
       <h1 className="mt-3 text-4xl text-bone-50 sm:text-5xl">Link Google Authenticator</h1>
       <p className="mt-3 text-sm leading-relaxed text-bone-400">
-        Scene1Take protects every account with two-factor authentication. Scan the code with Google Authenticator (or any TOTP app such as Authy or 1Password), then enter the 6-digit code it shows.
+        Scene1Take2 protects every account with two-factor authentication. Scan the code with Google Authenticator (or any TOTP app such as Authy or 1Password), then enter the 6-digit code it shows.
       </p>
 
       <div className="mt-8 flex flex-col items-center gap-6 rounded-2xl border border-white/[0.07] bg-ink-850/80 p-6 sm:flex-row sm:items-start">

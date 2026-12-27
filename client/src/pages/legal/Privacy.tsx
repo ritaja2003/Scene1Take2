@@ -4,7 +4,7 @@ import { LegalPage } from './LegalPage';
 export default function Privacy() {
   return (
     <LegalPage eyebrow="Legal" title="Privacy Policy" updated="December 2026">
-      <p>This policy explains what information Scene1Take collects, why, and the choices you have. It is a plain-language summary for the MVP and should be reviewed by legal counsel before public launch.</p>
+      <p>This policy explains what information Scene1Take2 collects, why, and the choices you have. It is a plain-language summary for the MVP and should be reviewed by legal counsel before public launch.</p>
       <h2>Information we collect</h2>
       <ul>
         <li><strong>Account data:</strong> your name, email address and a securely hashed password (we never store your password in plain text).</li>
